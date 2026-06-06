@@ -31,6 +31,7 @@ http://mozilla.org/MPL/2.0/.
 #include "application/application.h"
 #include "rendering/renderer.h"
 #include <future>
+#include <algorithm>
 /*
 namespace input {
 
@@ -47,8 +48,8 @@ control_mapper::clear() {
 void
 control_mapper::insert( TGauge const &Gauge, std::string const &Label ) {
 
-    if( Gauge.SubModel   != nullptr ) { m_controlnames.emplace( Gauge.SubModel, Label ); }
-    if( Gauge.SubModelOn != nullptr ) { m_controlnames.emplace( Gauge.SubModelOn, Label ); }
+    if( Gauge.SubModel   != nullptr ) { m_controlnames.try_emplace( Gauge.SubModel, Label ); }
+    if( Gauge.SubModelOn != nullptr ) { m_controlnames.try_emplace( Gauge.SubModelOn, Label ); }
 
     m_names.emplace( Label );
 }
@@ -68,6 +69,7 @@ control_mapper::find( TSubModel const *Control ) const {
 bool
 control_mapper::contains( std::string const Control ) const {
 
+	return m_names.contains(Control);
     return ( m_names.find( Control ) != m_names.end() );
 }
 
@@ -566,7 +568,7 @@ TTrain::TTrain() {
 	pMechOffset = glm::dvec3(0, 0, 0);
     fBlinkTimer = 0;
     fHaslerTimer = 0;
-    DynamicSet(NULL); // ustawia wszystkie mv*
+    DynamicSet(nullptr); // ustawia wszystkie mv*
     //-----
 	pMechSittingPosition = glm::dvec3(0, 0, 0); // ABu: 180404
     fTachoTimer = 0.0; // włączenie skoków wskazań prędkościomierza
@@ -622,7 +624,7 @@ bool TTrain::Init(TDynamicObject *NewDynamicObject, bool e3d)
 
     DynamicSet(NewDynamicObject);
     if (!e3d)
-        if (DynamicObject->Mechanik == NULL)
+        if (DynamicObject->Mechanik == nullptr)
             return false;
 
     DynamicObject->MechInside = true;
@@ -1217,48 +1219,55 @@ void TTrain::OnCommand_mastercontrollerset( TTrain *Train, command_data const &C
     }
 }
 
+bool TTrain::isShuntModeActive() const {
+	return ( mvControlled->EngineType == TEngineType::DieselElectric )
+		&& ( mvControlled->ShuntModeAllow )
+		&& ( mvControlled->ShuntMode );
+}
+
+void TTrain::handleShuntModeIncrease( command_data const &Command ) {
+	if( Command.action != GLFW_RELEASE ) {
+		mvControlled->AnPos = clamp( mvControlled->AnPos + 0.025, 0.0, 1.0 );
+	}
+}
+
+void TTrain::handleRegularModeIncrease( command_data const &Command ) {
+	bool const isPressed = ( Command.action != GLFW_RELEASE );
+
+	if( ggScndCtrl.is_push() && !isPressed ) {
+		return; // Only activate on release for push controls
+	}
+	mvControlled->IncScndCtrl( 1 );
+
+	updateSecondaryControlAnimation( isPressed );
+	updateSecondaryControlButtonAnimation( isPressed );
+}
+
+void TTrain::updateSecondaryControlAnimation( bool isActive ) {
+	if( !ggScndCtrl.is_push() ) return;
+
+	float activePos = 1.f;
+	float neutralPos = ggScndCtrl.is_toggle() ? 0.5f : 0.f;
+
+	ggScndCtrl.UpdateValue( isActive ? activePos : neutralPos, dsbSwitch );
+}
+
+void TTrain::updateSecondaryControlButtonAnimation( bool isActive ) {
+	if( !ggScndCtrlButton.is_push() || mvControlled->ScndCtrlPos > 1 ) {
+		return;
+	}
+
+	ggScndCtrlButton.UpdateValue( isActive ? 1.f : 0.f, dsbSwitch );
+}
+
 void TTrain::OnCommand_secondcontrollerincrease( TTrain *Train, command_data const &Command ) {
 
-    if( ( Train->mvControlled->EngineType == TEngineType::DieselElectric )
-     && ( true == Train->mvControlled->ShuntModeAllow )
-     && ( true == Train->mvControlled->ShuntMode ) ) {
-        if( Command.action != GLFW_RELEASE ) {
-            Train->mvControlled->AnPos = clamp(
-                Train->mvControlled->AnPos + 0.025,
-                0.0, 1.0 );
-        }
-    }
-    else {
-        // regular mode
-        // push or pushtoggle control type
-        if( Train->ggScndCtrl.is_push() ) {
-            if( Command.action == GLFW_PRESS ) {
-                // activate on press
-                Train->mvControlled->IncScndCtrl( 1 );
-            }
-        }
-        // toggle control type
-        else {
-            if( Command.action != GLFW_RELEASE ) {
-                Train->mvControlled->IncScndCtrl( 1 );
-            }
-        }
-        // HACK: potentially animate push or pushtoggle control
-        if( Train->ggScndCtrl.is_push() ) {
-            auto const activeposition { Train->ggScndCtrl.is_toggle() ? 1.f : 1.f };
-            auto const neutralposition { Train->ggScndCtrl.is_toggle() ? 0.5f : 0.f };
-            Train->ggScndCtrl.UpdateValue(
-                ( ( Command.action == GLFW_RELEASE ) ? neutralposition : activeposition ),
-                Train->dsbSwitch );
-        }
-        // potentially animate tempomat button
-        if( ( Train->ggScndCtrlButton.is_push() )
-         && ( Train->mvControlled->ScndCtrlPos <= 1 ) ) {
-            Train->ggScndCtrlButton.UpdateValue(
-                ( ( Command.action == GLFW_RELEASE ) ? 0.f : 1.f ),
-                Train->dsbSwitch );
-        }
-    }
+	if( Train->isShuntModeActive() ) {
+		Train->handleShuntModeIncrease( Command );
+	}
+	else {
+		Train->handleRegularModeIncrease( Command );
+	}
 }
 
 void TTrain::OnCommand_secondcontrollerincreasefast( TTrain *Train, command_data const &Command ) {
@@ -9566,7 +9575,7 @@ void TTrain::DynamicSet(TDynamicObject *d)
     if( DynamicObject == nullptr ) { return; }
 
     mvControlled = DynamicObject->FindPowered()->MoverParameters;
-    mvSecond = NULL; // gdyby się nic nie znalazło
+    mvSecond = nullptr; // gdyby się nic nie znalazło
     if (mvOccupied->Power > 1.0) // dwuczłonowe lub ukrotnienia, żeby nie szukać każdorazowo
         if (mvOccupied->Couplers[1].Connected ?
                 mvOccupied->Couplers[1].AllowedFlag & coupling::control :
@@ -11187,9 +11196,6 @@ uint16_t TTrain::id() {
 	}
 	return vid;
 }
-
-#include <future>
-#include <algorithm>
 
 void train_table::updateAsync(double dt)
 {

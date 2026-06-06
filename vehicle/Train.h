@@ -241,7 +241,12 @@ class TTrain {
     static void OnCommand_mastercontrollerdecrease( TTrain *Train, command_data const &Command );
     static void OnCommand_mastercontrollerdecreasefast( TTrain *Train, command_data const &Command );
     static void OnCommand_mastercontrollerset( TTrain *Train, command_data const &Command );
-    static void OnCommand_secondcontrollerincrease( TTrain *Train, command_data const &Command );
+	bool isShuntModeActive() const;
+	void handleShuntModeIncrease(command_data const &Command);
+	void handleRegularModeIncrease(command_data const &Command);
+	void updateSecondaryControlAnimation(bool isActive);
+	void updateSecondaryControlButtonAnimation(bool isActive);
+	static void OnCommand_secondcontrollerincrease( TTrain *Train, command_data const &Command );
     static void OnCommand_secondcontrollerincreasefast( TTrain *Train, command_data const &Command );
     static void OnCommand_secondcontrollerdecrease( TTrain *Train, command_data const &Command );
     static void OnCommand_secondcontrollerdecreasefast( TTrain *Train, command_data const &Command );
