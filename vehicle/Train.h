@@ -315,10 +315,13 @@ class TTrain {
 	static void OnCommand_cabsignalacknowledge( TTrain *Train, command_data const &Command );
     static void OnCommand_batterytoggle( TTrain *Train, command_data const &Command );
     static void OnCommand_batteryenable( TTrain *Train, command_data const &Command );
-	void HandleBatteryRegularMode(command_data const &Command);
-	void HandleBatteryImpulseMode(command_data const &Command);
+	void HandleBatteryRegularMode(command_data const &Command, bool enable);
+	void HandleBatteryImpulseMode(command_data const &Command, bool enable);
+	void SetBatteryState(bool enable);
+	void UpdateBatteryButton(bool enable, float value);
 	void ActivateBattery();
 	static void OnCommand_batterydisable( TTrain *Train, command_data const &Command );
+	void HandleBatteryCommand(command_data const &Command, bool enable);
 	static void OnCommand_cabactivationtoggle(TTrain *Train, command_data const &Command);
 	static void OnCommand_cabactivationenable(TTrain *Train, command_data const &Command);
 	static void OnCommand_cabactivationdisable(TTrain *Train, command_data const &Command);
