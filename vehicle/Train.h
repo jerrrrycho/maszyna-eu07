@@ -288,7 +288,12 @@ class TTrain {
 	static void OnCommand_autosandboxactivate(TTrain *Train, command_data const &Command);
 	static void OnCommand_autosandboxdeactivate(TTrain *Train, command_data const &Command);
     static void OnCommand_epbrakecontroltoggle( TTrain *Train, command_data const &Command );
-    static void OnCommand_epbrakecontrolenable( TTrain *Train, command_data const &Command );
+	void HandleEPBrakePress(bool isPush, bool isToggle);
+	void HandleEPBrakeToggle();
+	void HandleEPBrakePush();
+	void UpdateEPBrakeVisuals(bool isPush);
+	void PlayPneumaticSound();
+	static void OnCommand_epbrakecontrolenable( TTrain *Train, command_data const &Command );
     static void OnCommand_epbrakecontroldisable( TTrain *Train, command_data const &Command );
 	static void OnCommand_trainbrakeoperationmodeincrease(TTrain *Train, command_data const &Command);
 	static void OnCommand_trainbrakeoperationmodedecrease(TTrain *Train, command_data const &Command);
@@ -310,7 +315,10 @@ class TTrain {
 	static void OnCommand_cabsignalacknowledge( TTrain *Train, command_data const &Command );
     static void OnCommand_batterytoggle( TTrain *Train, command_data const &Command );
     static void OnCommand_batteryenable( TTrain *Train, command_data const &Command );
-    static void OnCommand_batterydisable( TTrain *Train, command_data const &Command );
+	void HandleBatteryRegularMode(command_data const &Command);
+	void HandleBatteryImpulseMode(command_data const &Command);
+	void ActivateBattery();
+	static void OnCommand_batterydisable( TTrain *Train, command_data const &Command );
 	static void OnCommand_cabactivationtoggle(TTrain *Train, command_data const &Command);
 	static void OnCommand_cabactivationenable(TTrain *Train, command_data const &Command);
 	static void OnCommand_cabactivationdisable(TTrain *Train, command_data const &Command);

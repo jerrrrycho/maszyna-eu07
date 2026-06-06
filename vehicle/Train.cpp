@@ -2050,49 +2050,55 @@ void TTrain::OnCommand_epbrakecontroldisable( TTrain *Train, command_data const 
 
 void TTrain::OnCommand_epbrakecontroltoggle( TTrain *Train, command_data const &Command ) {
 
-    if( Command.action == GLFW_REPEAT ) { return; }
+	if( Command.action == GLFW_REPEAT ) { return; }
 
-    auto const ispush{ ( static_cast<int>( Train->ggEPFuseButton.type() ) & static_cast<int>( TGaugeType::push ) ) != 0 };
-    auto const istoggle{ ( static_cast<int>( Train->ggEPFuseButton.type() ) & static_cast<int>( TGaugeType::toggle ) ) != 0 };
+	auto const isPush = ( static_cast<int>( Train->ggEPFuseButton.type() ) & static_cast<int>( TGaugeType::push ) ) != 0;
+	auto const isToggle = ( static_cast<int>( Train->ggEPFuseButton.type() ) & static_cast<int>( TGaugeType::toggle ) ) != 0;
 
-    if( Command.action == GLFW_PRESS ) {
-        if( istoggle ) {
-            // switch state
-            if( false == Train->mvOccupied->EpFuse ) {
-                // turn on
-                if( Train->mvOccupied->EpFuseSwitch( true ) ) {
-                    // audio feedback
-                    if( Train->dsbPneumaticSwitch ) {
-                        Train->dsbPneumaticSwitch->play();
-                    }
-                };
-            }
-            else {
-                //turn off
-                Train->mvOccupied->EpFuseSwitch( false );
-            }
-        }
-        else if( ispush ) {
-            // potentially turn on
-            if( Train->mvOccupied->EpFuseSwitch( true ) ) {
-                // audio feedback
-                if( Train->dsbPneumaticSwitch ) {
-                    Train->dsbPneumaticSwitch->play();
-                }
-            };
-        }
-        // visual feedback
-        Train->ggEPFuseButton.UpdateValue( (
-            ispush ? 1.0f : // push or pushtoggle
-            Train->mvOccupied->EpFuse ? 1.0f : 0.0f ), // toggle
-            Train->dsbSwitch );
-    }
-    else if( Command.action == GLFW_RELEASE ) {
-        if( ispush ) {
-            // return the switch to neutral position
-            Train->ggEPFuseButton.UpdateValue( 0.0f, Train->dsbSwitch );
-        }
-    }
+	if( Command.action == GLFW_PRESS ) {
+		Train->HandleEPBrakePress( isPush, isToggle );
+		Train->UpdateEPBrakeVisuals( isPush );
+	}
+	else if( Command.action == GLFW_RELEASE && isPush ) {
+		Train->ggEPFuseButton.UpdateValue( 0.0f, Train->dsbSwitch );
+	}
+}
+
+void TTrain::HandleEPBrakePress( bool isPush, bool isToggle ) {
+	if( isToggle ) {
+		HandleEPBrakeToggle();
+	}
+	else if( isPush ) {
+		HandleEPBrakePush();
+	}
+}
+
+void TTrain::HandleEPBrakeToggle() {
+	if( !mvOccupied->EpFuse ) {
+		if( mvOccupied->EpFuseSwitch( true ) ) {
+			PlayPneumaticSound();
+		}
+	}
+	else {
+		mvOccupied->EpFuseSwitch( false );
+	}
+}
+
+void TTrain::HandleEPBrakePush() {
+	if( mvOccupied->EpFuseSwitch( true ) ) {
+		PlayPneumaticSound();
+	}
+}
+
+void TTrain::UpdateEPBrakeVisuals( bool isPush ) {
+	float targetValue = isPush ? 1.0f : ( mvOccupied->EpFuse ? 1.0f : 0.0f );
+	ggEPFuseButton.UpdateValue( targetValue, dsbSwitch );
+}
+
+void TTrain::PlayPneumaticSound() {
+	if( dsbPneumaticSwitch ) {
+		dsbPneumaticSwitch->play();
+	}
 }
 
 void TTrain::OnCommand_trainbrakeoperationmodeincrease(TTrain *Train, command_data const &Command) {
@@ -2460,104 +2466,81 @@ void TTrain::OnCommand_cabsignalacknowledge( TTrain *Train, command_data const &
     }
 }
 
-void TTrain::OnCommand_batterytoggle( TTrain *Train, command_data const &Command )
-{
-	if (Train->allowBatteryToggle || Command.action != GLFW_REPEAT)
-	{
-        // keep the switch from flipping back and forth if key is held down
-        if( false == Train->mvOccupied->Power24vIsAvailable ) {
-            // turn on
-            OnCommand_batteryenable( Train, Command );
+void TTrain::OnCommand_batteryenable( TTrain *Train, command_data const &Command ) {
+
+    if( !Train->mvOccupied->isBatteryButtonImpulse ) {
+        Train->HandleBatteryRegularMode( Command );
+    }
+    else {
+        Train->HandleBatteryImpulseMode( Command );
+    }
+}
+
+void TTrain::HandleBatteryRegularMode( command_data const &Command ) {
+
+    if( Command.action == GLFW_PRESS ) {
+        ggBatteryButton.UpdateValue( 1.0f, dsbSwitch );
+        ggBatteryOnButton.UpdateValue( 1.0f, dsbSwitch );
+        mvOccupied->BatterySwitch( true );
+        allowBatteryToggle = false;
+
+        if( mvOccupied->LightsPosNo > 0 ) {
+            Dynamic()->SetLights();
+        }
+        return;
+    }
+
+    if( Command.action == GLFW_RELEASE ) {
+        if( ggBatteryButton.type() == TGaugeType::push ) {
+            ggBatteryButton.UpdateValue( 0.5f );
+        }
+        ggBatteryOnButton.UpdateValue( 0.0f, dsbSwitch );
+        allowBatteryToggle = true;
+    }
+}
+
+void TTrain::HandleBatteryImpulseMode( command_data const &Command ) {
+
+    if( Command.action == GLFW_PRESS ) {
+        if( mvOccupied->shouldHoldBatteryButton ) {
+            ggBatteryButton.UpdateValue( 1.0f, dsbSwitch );
+            ggBatteryOnButton.UpdateValue( 1.0f, dsbSwitch );
+            fBatteryTimer = mvOccupied->BatteryButtonHoldTime;
         }
         else {
-            //turn off
-            OnCommand_batterydisable( Train, Command );
+            ActivateBattery();
+            ggBatteryButton.UpdateValue( 1.0f, dsbSwitch );
+            ggBatteryOnButton.UpdateValue( 1.0f, dsbSwitch );
+        }
+        return;
+    }
+
+    if( Command.action == GLFW_RELEASE ) {
+        ggBatteryButton.UpdateValue( 0.0f, dsbSwitch );
+        ggBatteryOnButton.UpdateValue( 0.0f, dsbSwitch );
+        fBatteryTimer = -1.f;
+        allowBatteryToggle = true;
+        mvOccupied->batterySwAlreadyFired = false;
+        return;
+    }
+
+    if( Command.action == GLFW_REPEAT && mvOccupied->shouldHoldBatteryButton ) {
+        if( fBatteryTimer <= 0.0f
+         && mvOccupied->Battery == false
+         && !mvOccupied->batterySwAlreadyFired ) {
+            ActivateBattery();
+            mvOccupied->batterySwAlreadyFired = true;
         }
     }
 }
 
-void TTrain::OnCommand_batteryenable( TTrain *Train, command_data const &Command ) {
-	if (!Train->mvOccupied->isBatteryButtonImpulse)
-	{ // regular button behavior
-		if (Command.action == GLFW_PRESS)
-		{
-			// visual feedback
-			Train->ggBatteryButton.UpdateValue(1.0f, Train->dsbSwitch);
-			Train->ggBatteryOnButton.UpdateValue(1.0f, Train->dsbSwitch);
+void TTrain::ActivateBattery() {
+    mvOccupied->BatterySwitch( true );
+    allowBatteryToggle = false;
 
-			Train->mvOccupied->BatterySwitch(true);
-			Train->allowBatteryToggle = false;
-			// side-effects
-			if (Train->mvOccupied->LightsPosNo > 0)
-			{
-				Train->Dynamic()->SetLights();
-			}
-		}
-		else if (Command.action == GLFW_RELEASE)
-		{
-			if (Train->ggBatteryButton.type() == TGaugeType::push)
-			{
-				// return the switch to neutral position
-				Train->ggBatteryButton.UpdateValue(0.5f);
-			}
-			Train->ggBatteryOnButton.UpdateValue(0.0f, Train->dsbSwitch);
-			Train->allowBatteryToggle = true;
-		}
+    if( mvOccupied->LightsPosNo > 0 ) {
+        Dynamic()->SetLights();
     }
-	else // impulse button behavior
-	{
-        if (Command.action == GLFW_PRESS)
-        {
-			if (Train->mvOccupied->shouldHoldBatteryButton)
-			{
-                // jesli przycisk trzeba przytrzymac
-				Train->ggBatteryButton.UpdateValue(1.0f, Train->dsbSwitch);
-				Train->ggBatteryOnButton.UpdateValue(1.0f, Train->dsbSwitch);
-				Train->fBatteryTimer = Train->mvOccupied->BatteryButtonHoldTime; // start timer
-            }
-            else
-            {
-                // jesli przycisk dziala od razu
-				Train->mvOccupied->BatterySwitch(true);
-				Train->allowBatteryToggle = false;
-                // side-effects
-				if (Train->mvOccupied->LightsPosNo > 0)
-				{
-					Train->Dynamic()->SetLights();
-				}
-
-                // visual feedback
-				Train->ggBatteryButton.UpdateValue(1.0f, Train->dsbSwitch);
-				Train->ggBatteryOnButton.UpdateValue(1.0f, Train->dsbSwitch);
-            }
-        }
-		else if (Command.action == GLFW_RELEASE)
-		{
-            // visual feedback
-			Train->ggBatteryButton.UpdateValue(0.0f, Train->dsbSwitch);
-			Train->ggBatteryOnButton.UpdateValue(0.0f, Train->dsbSwitch);
-            Train->fBatteryTimer = -1.f; //
-            Train->allowBatteryToggle = true;
-			Train->mvOccupied->batterySwAlreadyFired = false;
-
-		}
-		else if (Command.action == GLFW_REPEAT && Train->mvOccupied->shouldHoldBatteryButton)
-		{
-			// trzymamy przycisk
-			if (Train->fBatteryTimer <= 0.0 && Train->mvOccupied->Battery == false && !Train->mvOccupied->batterySwAlreadyFired)
-			{
-				Train->mvOccupied->BatterySwitch(true);
-				Train->mvOccupied->batterySwAlreadyFired = true;
-
-				// side-effects
-				if (Train->mvOccupied->LightsPosNo > 0)
-				{
-					Train->Dynamic()->SetLights();
-				}
-				Train->allowBatteryToggle = false;
-			}
-		}
-	}
 }
 
 void TTrain::OnCommand_batterydisable( TTrain *Train, command_data const &Command ) {
