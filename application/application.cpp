@@ -994,8 +994,8 @@ void eu07_application::init_debug()
 // the GUI launches without a stray cmd window.
 //
 // Other platforms: no-op. stdout is the launching terminal (or already detached);
-// hiding it on Linux/macOS would mean redirecting to /dev/null and is left to the
-// user's shell (e.g. "./eu07 >/dev/null 2>&1").
+// hiding it on Linux/macOS would mean redirecting to /dev/nullptr and is left to the
+// user's shell (e.g. "./eu07 >/dev/nullptr 2>&1").
 void eu07_application::init_console()
 {
 #ifdef _WIN32
@@ -1086,7 +1086,7 @@ void eu07_application::init_files()
 #ifdef _WIN32
 	DeleteFile("log.txt");
 	DeleteFile("errors.txt");
-	CreateDirectory("logs", NULL);
+	CreateDirectory("logs", nullptr);
 #elif __unix__
 	unlink("log.txt");
 	unlink("errors.txt");

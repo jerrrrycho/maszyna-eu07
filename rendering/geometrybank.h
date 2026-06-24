@@ -109,9 +109,9 @@ public:
         ~geometry_bank() {}
 
 // methods:
-    // creates a new geometry chunk of specified type from supplied data. returns: handle to the chunk or NULL
+    // creates a new geometry chunk of specified type from supplied data. returns: handle to the chunk or nullptr
     auto create( gfx::vertex_array &Vertices, gfx::userdata_array& Userdata, unsigned int const Type ) -> gfx::geometry_handle;
-    // creates a new indexed geometry chunk of specified type from supplied data. returns: handle to the chunk or NULL
+    // creates a new indexed geometry chunk of specified type from supplied data. returns: handle to the chunk or nullptr
     auto create( gfx::index_array &Indices, gfx::vertex_array &Vertices, gfx::userdata_array& Userdata, unsigned int const Type ) -> gfx::geometry_handle;
     // replaces vertex data of specified chunk with the supplied data, starting from specified offset
     auto replace( gfx::vertex_array &Vertices, gfx::userdata_array& Userdata, gfx::geometry_handle const &Geometry, std::size_t const Offset = 0 ) -> bool;
@@ -205,9 +205,9 @@ public:
     void update();
     // registers a new geometry bank. returns: handle to the bank
     auto register_bank(std::unique_ptr<geometry_bank> bank) -> gfx::geometrybank_handle;
-    // creates a new geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or NULL
+    // creates a new geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or nullptr
     auto create_chunk( gfx::vertex_array &Vertices, gfx::userdata_array &Userdata, gfx::geometrybank_handle const &Geometry, int const Type ) -> gfx::geometry_handle;
-    // creates a new indexed geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or NULL
+    // creates a new indexed geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or nullptr
     auto create_chunk( gfx::index_array &Indices, gfx::vertex_array &Vertices, gfx::userdata_array &Userdata, gfx::geometrybank_handle const &Geometry, unsigned int const Type ) -> gfx::geometry_handle;
     // replaces data of specified chunk with the supplied vertex data, starting from specified offset
     auto replace( gfx::vertex_array &Vertices, gfx::userdata_array &Userdata, gfx::geometry_handle const &Geometry, std::size_t const Offset = 0 ) -> bool;

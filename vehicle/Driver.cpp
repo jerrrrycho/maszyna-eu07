@@ -197,7 +197,7 @@ void TSpeedPos::Clear()
 	fSectionVelocityDist = 0.0; //brak długości
     fDist = 0.0;
     vPos = glm::dvec3(0, 0, 0);
-    trTrack = NULL; // brak wskaźnika
+    trTrack = nullptr; // brak wskaźnika
 };
 
 void TSpeedPos::CommandCheck()
@@ -298,7 +298,7 @@ bool TSpeedPos::Update()
     if (iFlags & spTrack) {
         // road/track
         if (trTrack) {
-            // może być NULL, jeśli koniec toru (???)
+            // może być nullptr, jeśli koniec toru (???)
             fVelNext = trTrack->VelocityGet(); // aktualizacja prędkości (może być zmieniana eventem)
 
             if( trTrack->iCategoryFlag & 1 ) {
@@ -421,7 +421,7 @@ bool TSpeedPos::Set(basic_event *event, double dist, double length, TOrders orde
 void TSpeedPos::Set(TTrack *track, double dist, int flag)
 { // zapamiętanie zmiany prędkości w torze
     fDist = dist; // odległość do początku toru
-    trTrack = track; // TODO: (t) może być NULL i nie odczytamy końca poprzedniego :/
+    trTrack = track; // TODO: (t) może być nullptr i nie odczytamy końca poprzedniego :/
     if (trTrack)
     {
         iFlags = flag | (trTrack->eType == tt_Normal ? spTrack : (spTrack | spSwitch) ); // zapamiętanie kierunku wraz z typem
@@ -718,7 +718,7 @@ void TController::TableTraceRoute(double fDistance, TDynamicObject *pVehicle)
             ( pTrack->eType == tt_Cross ?
                 (sSpeedTable[iLast].iFlags >> 28) :
                 static_cast<int>(fLastDir) ),
-            fLastDir); // może być NULL
+            fLastDir); // może być nullptr
 
         if (pTrack != nullptr )
         { // jeśli kolejny istnieje
@@ -773,7 +773,7 @@ void TController::TableTraceRoute(double fDistance, TDynamicObject *pVehicle)
                     sSpeedTable[ iLast ].iFlags |= ( spEnabled | spEnd );
                 }
             }
-            // to ostatnia pozycja, bo NULL nic nie da, a może się podpiąć obrotnica, czy jakieś transportery
+            // to ostatnia pozycja, bo nullptr nic nie da, a może się podpiąć obrotnica, czy jakieś transportery
             return;
         }
     }
@@ -1918,7 +1918,7 @@ TController::TController(bool AI, TDynamicObject *NewControll, bool InitPsyche, 
 
     if( WriteLogFlag ) {
 #ifdef _WIN32
-		CreateDirectory( "physicslog", NULL );
+		CreateDirectory( "physicslog", nullptr );
 #elif __unix__
 		mkdir( "physicslog", 0744 );
 #endif
@@ -5420,19 +5420,19 @@ TTrack * TController::BackwardTraceRoute(double &fDistance, double &fDirection, 
         { // jeśli szukanie od Point1 w kierunku Point2
             if (Track->iNextDirection)
                 fDirection = -fDirection;
-            Track = Track->CurrentNext(); // może być NULL
+            Track = Track->CurrentNext(); // może być nullptr
         }
         else // if (fDirection<0)
         { // jeśli szukanie od Point2 w kierunku Point1
             if (!Track->iPrevDirection)
                 fDirection = -fDirection;
-            Track = Track->CurrentPrev(); // może być NULL
+            Track = Track->CurrentPrev(); // może być nullptr
         }
         if (Track == pTrackFrom)
             Track = nullptr; // koniec, tak jak dla torów
 
         // gdy dalej toru nie ma albo zerowa prędkość, albo uszkadza pojazd
-        // zwraca NULL, że skanowanie nie dało sensownych rezultatów
+        // zwraca nullptr, że skanowanie nie dało sensownych rezultatów
         if( Track == nullptr ) {
             fDistance = s;
             return nullptr;

@@ -250,7 +250,7 @@ void calculate_indices( index_array &Indices, vertex_array &Vertices, userdata_a
 
 // generic geometry bank class, allows storage, update and drawing of geometry chunks
 
-// creates a new geometry chunk of specified type from supplied data. returns: handle to the chunk or NULL
+// creates a new geometry chunk of specified type from supplied data. returns: handle to the chunk or nullptr
 gfx::geometry_handle
 geometry_bank::create( gfx::vertex_array &Vertices, userdata_array &Userdata, unsigned int const Type ) {
 
@@ -265,7 +265,7 @@ geometry_bank::create( gfx::vertex_array &Vertices, userdata_array &Userdata, un
     return chunkhandle;
 }
 
-// creates a new indexed geometry chunk of specified type from supplied data. returns: handle to the chunk or NULL
+// creates a new indexed geometry chunk of specified type from supplied data. returns: handle to the chunk or nullptr
 gfx::geometry_handle
 geometry_bank::create( gfx::index_array &Indices, gfx::vertex_array &Vertices, userdata_array &Userdata, unsigned int const Type ) {
 
@@ -369,7 +369,7 @@ geometrybank_manager::update() {
     m_garbagecollector.sweep();
 }
 
-// creates a new geometry bank. returns: handle to the bank or NULL
+// creates a new geometry bank. returns: handle to the bank or nullptr
 gfx::geometrybank_handle
 geometrybank_manager::register_bank(std::unique_ptr<geometry_bank> bank) {
     m_geometrybanks.emplace_back(std::move(bank), std::chrono::steady_clock::time_point() );
@@ -378,7 +378,7 @@ geometrybank_manager::register_bank(std::unique_ptr<geometry_bank> bank) {
     return { static_cast<std::uint32_t>( m_geometrybanks.size() ), 0 };
 }
 
-// creates a new geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or NULL
+// creates a new geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or nullptr
 gfx::geometry_handle
 geometrybank_manager::create_chunk(vertex_array &Vertices, userdata_array &Userdata, gfx::geometrybank_handle const &Geometry, int const Type ) {
 
@@ -388,7 +388,7 @@ geometrybank_manager::create_chunk(vertex_array &Vertices, userdata_array &Userd
     else                            { return { 0, 0 }; }
 }
 
-// creates a new indexed geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or NULL
+// creates a new indexed geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or nullptr
 gfx::geometry_handle
 geometrybank_manager::create_chunk( gfx::index_array &Indices, gfx::vertex_array &Vertices, userdata_array &Userdata, gfx::geometrybank_handle const &Geometry, unsigned int const Type ) {
 

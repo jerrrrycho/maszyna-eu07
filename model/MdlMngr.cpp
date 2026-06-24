@@ -117,7 +117,7 @@ TModelsManager::GetModel(std::string const &Name, bool const Dynamic, bool const
 		m_modelsmap.emplace( filename + postfix, null_handle );
     }
     Global.asCurrentTexturePath = buftp; // odtworzenie ścieżki do tekstur
-    return model; // NULL jeśli błąd
+    return model; // nullptr jeśli błąd
 };
 
 std::pair<bool, TModel3d *>

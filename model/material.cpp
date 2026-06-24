@@ -590,7 +590,7 @@ material_manager::on_season_change() {
     }
 }
 
-// checks whether specified material is in the material bank. returns handle to the material, or a null handle
+// checks whether specified material is in the material bank. returns handle to the material, or a nullptr handle
 material_handle
 material_manager::find_in_databank( std::string const &Materialname ) const {
 

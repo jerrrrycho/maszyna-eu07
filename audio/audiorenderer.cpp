@@ -524,7 +524,7 @@ openal_renderer::init_caps() {
         }
     }
 
-    // NOTE: default value of audio renderer variable is empty string, meaning argument of NULL i.e. 'preferred' device
+    // NOTE: default value of audio renderer variable is empty string, meaning argument of nullptr i.e. 'preferred' device
     m_device = ::alcOpenDevice( Global.AudioRenderer.c_str() );
     if( m_device == nullptr ) {
         ErrorLog( "Failed to obtain audio device" );

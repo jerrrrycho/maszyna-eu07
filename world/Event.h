@@ -677,7 +677,7 @@ public:
 	uint32_t GetEventId(const basic_event *ev);
 	uint32_t GetEventId(std::string const &Name);
 
-    // legacy method, returns pointer to specified event, or null
+    // legacy method, returns pointer to specified event, or nullptr
     basic_event *
         FindEvent( std::string const &Name );
 	inline TEventLauncher* FindEventlauncher(std::string const &Name) {

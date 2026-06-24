@@ -588,12 +588,12 @@ void python_taskqueue::error()
 		PyErr_Fetch(&type, &value, &traceback);
 		if (type == nullptr)
 		{
-			ErrorLog("Python Interpreter: don't know how to handle null exception");
+			ErrorLog("Python Interpreter: don't know how to handle nullptr exception");
 		}
 		PyErr_NormalizeException(&type, &value, &traceback);
 		if (type == nullptr)
 		{
-			ErrorLog("Python Interpreter: don't know how to handle null exception");
+			ErrorLog("Python Interpreter: don't know how to handle nullptr exception");
 		}
 		auto *typetext{PyObject_Str(type)};
 		if (typetext != nullptr)

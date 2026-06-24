@@ -2078,20 +2078,20 @@ bool opengl33_renderer::Render(world_environment *Environment)
 }
 
 // geometry methods
-// creates a new geometry bank. returns: handle to the bank or NULL
+// creates a new geometry bank. returns: handle to the bank or nullptr
 gfx::geometrybank_handle opengl33_renderer::Create_Bank()
 {
         return m_geometry.register_bank(std::make_unique<gfx::opengl33_vaogeometrybank>());
 }
 
-// creates a new indexed geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or NULL
+// creates a new indexed geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or nullptr
 gfx::geometry_handle opengl33_renderer::Insert(gfx::index_array &Indices, gfx::vertex_array &Vertices, gfx::userdata_array &Userdata, gfx::geometrybank_handle const &Geometry, int const Type)
 {
     // NOTE: we expect indexed geometry to come with calculated tangents
     return m_geometry.create_chunk( Indices, Vertices, Userdata, Geometry, Type );
 }
 
-// creates a new geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or NULL
+// creates a new geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or nullptr
 gfx::geometry_handle opengl33_renderer::Insert(gfx::vertex_array &Vertices, gfx::userdata_array &Userdata, gfx::geometrybank_handle const &Geometry, int const Type)
 {
 	gfx::calculate_tangents(Vertices, gfx::index_array(), Type);

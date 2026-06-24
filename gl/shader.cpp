@@ -27,7 +27,7 @@ namespace {
 //
 // SHADERVALIDATOR_STANDALONE gates out the GL queries because the offline
 // shader validator tool links glad.c but never calls gladLoadGL(); the
-// function pointers stay null and a real call would crash. Returning
+// function pointers stay nullptr and a real call would crash. Returning
 // false there means the standalone validator simply compiles the original
 // 16-tap PCF fallback path in light_common.glsl, which is what we want.
 bool has_gl_extension(char const *name) {

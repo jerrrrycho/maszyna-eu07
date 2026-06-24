@@ -46,7 +46,7 @@ class buffer_manager {
 
 public:
 // constructors
-    buffer_manager() { m_buffers.emplace_back( openal_buffer() ); } // empty bindings for null buffer
+    buffer_manager() { m_buffers.emplace_back( openal_buffer() ); } // empty bindings for nullptr buffer
 // destructor
     ~buffer_manager();
 // methods

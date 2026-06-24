@@ -83,7 +83,7 @@ double sn_utils::ld_float64(std::istream &s)
 	return reinterpret_cast<double&>(v);
 }
 
-// deserialize null-terminated string
+// deserialize nullptr-terminated string
 std::string sn_utils::d_str(std::istream &s)
 {
 	std::string r;

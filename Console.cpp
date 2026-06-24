@@ -72,14 +72,14 @@ void SetLedState( unsigned char Code, bool bOn ) {
 int Console::iBits = 0; // zmienna statyczna - obiekt Console jest jednen wspólny
 int Console::iMode = 0;
 int Console::iConfig = 0;
-TPoKeys55 *Console::PoKeys55[2] = {NULL, NULL};
-TLPT *Console::LPT = NULL;
+TPoKeys55 *Console::PoKeys55[2] = {nullptr, nullptr};
+TLPT *Console::LPT = nullptr;
 int Console::iSwitch[8]; // bistabilne w kabinie, załączane z [Shift], wyłączane bez
 int Console::iButton[8]; // monostabilne w kabinie, załączane podczas trzymania klawisza
 
 Console::Console()
 {
-    PoKeys55[0] = PoKeys55[1] = NULL;
+    PoKeys55[0] = PoKeys55[1] = nullptr;
     for (int i = 0; i < 8; ++i)
     { // zerowanie przełączników
         iSwitch[i] = 0; // bity 0..127 - bez [Ctrl], 128..255 - z [Ctrl]
@@ -116,9 +116,9 @@ int Console::On()
             WriteLog("Feedback Mode 3: InpOut32.dll OK");
         }
         else
-        { // połączenie nie wyszło, ma być NULL
+        { // połączenie nie wyszło, ma być nullptr
             delete LPT;
-            LPT = NULL;
+            LPT = nullptr;
         }
         break;
     case 4: // PoKeys
@@ -129,9 +129,9 @@ int Console::On()
             BitsUpdate(-1); // aktualizacjia stanów, bo przy wczytywaniu mogło być nieaktywne
         }
         else
-        { // połączenie nie wyszło, ma być NULL
+        { // połączenie nie wyszło, ma być nullptr
             delete PoKeys55[0];
-            PoKeys55[0] = NULL;
+            PoKeys55[0] = nullptr;
 			WriteLog("PoKeys not found!");
         }
         break;
@@ -307,7 +307,7 @@ float Console::AnalogGet(int x)
 };
 
 float Console::AnalogCalibrateGet(int x)
-{ // pobranie i kalibracja wartości analogowej, jeśli nie ma PoKeys zwraca NULL
+{ // pobranie i kalibracja wartości analogowej, jeśli nie ma PoKeys zwraca nullptr
     if (iMode == 4 && PoKeys55[0])
     {
 		float b = PoKeys55[0]->fAnalog[x];

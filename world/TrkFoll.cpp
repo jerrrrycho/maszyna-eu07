@@ -74,7 +74,7 @@ TTrack * TTrackFollower::SetCurrentTrack(TTrack *pTrack, int end)
             }
             if ((end ? iSegment : -iSegment) < 0)
                 fDirection = -fDirection; // wtórna zmiana
-            pTrack->SwitchForced(abs(iSegment) - 1, NULL); // wybór zapamiętanego segmentu
+            pTrack->SwitchForced(abs(iSegment) - 1, nullptr); // wybór zapamiętanego segmentu
         }
         break;
         }
@@ -93,7 +93,7 @@ TTrack * TTrackFollower::SetCurrentTrack(TTrack *pTrack, int end)
     pCurrentTrack = pTrack;
     pCurrentSegment = ( pCurrentTrack != nullptr ? pCurrentTrack->CurrentSegment() : nullptr );
     if (!pCurrentTrack)
-        Error(Owner->MoverParameters->Name + " at NULL track");
+        Error(Owner->MoverParameters->Name + " at nullptr track");
     return pCurrentTrack;
 };
 
@@ -174,7 +174,7 @@ bool TTrackFollower::Move(double fDistance, bool bPrimary)
           if (pCurrentTrack->eType==tt_Cross)
           {//zjazdu ze skrzyżowania nie da się określić przez (iPrevDirection) i (iNextDirection)
            //int segment=Owner->RouteWish(pCurrentTrack); //numer segmentu dla skrzyżowań
-           //pCurrentTrack->SwitchForced(abs(segment)-1,NULL); //tymczasowo ustawienie tego segmentu
+           //pCurrentTrack->SwitchForced(abs(segment)-1,nullptr); //tymczasowo ustawienie tego segmentu
            //pCurrentSegment=pCurrentTrack->CurrentSegment(); //odświeżyć sobie wskaźnik segmentu
           (?)
           }
@@ -259,7 +259,7 @@ bool TTrackFollower::Move(double fDistance, bool bPrimary)
                 pCurrentTrack->QueueEvents( pCurrentTrack->m_events2all, Owner, -1.0 );
             }
             fCurrentDistance = s;
-            return ComputatePosition(); // przeliczenie XYZ, true o ile nie wyjechał na NULL
+            return ComputatePosition(); // przeliczenie XYZ, true o ile nie wyjechał na nullptr
         }
     }
 };

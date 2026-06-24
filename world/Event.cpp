@@ -2368,7 +2368,7 @@ uint32_t event_manager::GetEventId(const std::string &Name)
 	return lookup != m_eventmap.end() ? lookup->second : -1;
 }
 
-// legacy method, returns pointer to specified event, or null
+// legacy method, returns pointer to specified event, or nullptr
 basic_event *
 event_manager::FindEvent( std::string const &Name )
 {
@@ -2389,7 +2389,7 @@ event_manager::AddToQuery( basic_event *Event, TDynamicObject const *Owner, doub
         if( false == Event->m_ignored ) {
             Event->run();
         }
-        // jeśli jest kolejny o takiej samej nazwie, to idzie do kolejki (and if there's no joint event it'll be set to null and processing will end here)
+        // jeśli jest kolejny o takiej samej nazwie, to idzie do kolejki (and if there's no joint event it'll be set to nullptr and processing will end here)
         do {
             Event = Event->m_sibling;
             // NOTE: we could've received a new event from joint event above, so we need to check conditions just in case and discard the bad events
@@ -2478,7 +2478,7 @@ event_manager::CheckQuery() {
             // w sumie można by go dodać normalnie do kolejki, ale trzeba te połączone posortować wg czasu wykonania
         }
         else // a jak nazwa jest unikalna, to kolejka idzie dalej
-            QueryRootEvent = QueryRootEvent->m_next; // NULL w skrajnym przypadku
+            QueryRootEvent = QueryRootEvent->m_next; // nullptr w skrajnym przypadku
         if( ( false == m_workevent->m_ignored ) && ( false == m_workevent->m_passive ) ) {
             // w zasadzie te wyłączone są skanowane i nie powinny się nigdy w kolejce znaleźć
             --(m_workevent->m_inqueue); // teraz moze być ponownie dodany do kolejki

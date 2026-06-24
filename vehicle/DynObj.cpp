@@ -48,7 +48,7 @@ std::string const TDynamicObject::MED_labels[] = {
 
 bool TDynamicObject::bDynamicRemove { false };
 
-// helper, locates submodel with specified name in specified 3d model; returns: pointer to the submodel, or null
+// helper, locates submodel with specified name in specified 3d model; returns: pointer to the submodel, or nullptr
 TSubModel *
 GetSubmodelFromName( TModel3d * const Model, std::string const Name ) {
 
@@ -89,7 +89,7 @@ void TAnimPant::AKP_4E()
     // PantWys=1.22*sin(fAngleL)+1.755*sin(fAngleU); //wysokość początkowa
     PantWys = fLenL1 * sin(fAngleL) + fLenU1 * sin(fAngleU) + fHeight; // wysokość początkowa
     PantTraction = PantWys;
-    hvPowerWire = NULL;
+    hvPowerWire = nullptr;
     fWidthExtra = 0.381f; //(2.032m-1.027)/2
     // poza obszarem roboczym jest aproksymacja łamaną o 5 odcinkach
     fHeightExtra[0] = 0.0f; //+0.0762
@@ -123,7 +123,7 @@ void TAnimPant::WBL85()
 	// PantWys=1.22*sin(fAngleL)+1.755*sin(fAngleU); //wysokość początkowa
 	PantWys = fLenL1 * sin(fAngleL) + fLenU1 * sin(fAngleU) + fHeight; // wysokość początkowa
 	PantTraction = PantWys;
-	hvPowerWire = NULL;
+	hvPowerWire = nullptr;
 	fWidthExtra = 0.381f; //(2.032m-1.027)/2
 	// poza obszarem roboczym jest aproksymacja łamaną o 5 odcinkach
 	fHeightExtra[0] = 0.0f; //+0.0762
@@ -157,7 +157,7 @@ void TAnimPant::EC160_200()
 	// PantWys=1.22*sin(fAngleL)+1.755*sin(fAngleU); //wysokość początkowa
 	PantWys = fLenL1 * sin(fAngleL) + fLenU1 * sin(fAngleU) + fHeight; // wysokość początkowa
 	PantTraction = PantWys;
-	hvPowerWire = NULL;
+	hvPowerWire = nullptr;
 	fWidthExtra = 0.381f; //(2.032m-1.027)/2
 	// poza obszarem roboczym jest aproksymacja łamaną o 5 odcinkach
 	fHeightExtra[0] = 0.0f; //+0.0762
@@ -191,7 +191,7 @@ void TAnimPant::DSAx()
 	// PantWys=1.22*sin(fAngleL)+1.755*sin(fAngleU); //wysokość początkowa
 	PantWys = fLenL1 * sin(fAngleL) + fLenU1 * sin(fAngleU) + fHeight; // wysokość początkowa
 	PantTraction = PantWys;
-	hvPowerWire = NULL;
+	hvPowerWire = nullptr;
 	fWidthExtra = 0.381f; //(2.032m-1.027)/2
 	// poza obszarem roboczym jest aproksymacja łamaną o 5 odcinkach
 	fHeightExtra[0] = 0.0f; //+0.0762
@@ -218,7 +218,7 @@ int TAnim::TypeSet(int i, TMoverParameters currentMover, int fl)
         break; // 1-drzwi
     case 2:
         iFlags = 0x020;
-        fParam = fl ? new float[fl] : NULL;
+        fParam = fl ? new float[fl] : nullptr;
         iFlags += fl << 8;
         break; // 2-wahacz, dźwignia itp.
     case 3:
@@ -389,7 +389,7 @@ TDynamicObject * TDynamicObject::FirstFind(int &coupler_nr, int cf)
     for (int i = 0; i < 300; i++) // ograniczenie do 300 na wypadek zapętlenia składu
     {
         if (!temp)
-            return NULL; // Ra: zabezpieczenie przed ewentaulnymi błędami sprzęgów
+            return nullptr; // Ra: zabezpieczenie przed ewentaulnymi błędami sprzęgów
         if ((temp->MoverParameters->Couplers[coupler_nr].CouplingFlag & cf) != cf)
             return temp; // nic nie ma już dalej podłączone sprzęgiem cf
         if (coupler_nr == end::front)
@@ -415,7 +415,7 @@ TDynamicObject * TDynamicObject::FirstFind(int &coupler_nr, int cf)
                 return temp; // jeśli jednak z tyłu nic nie ma
         }
     }
-    return NULL; // to tylko po wyczerpaniu pętli
+    return nullptr; // to tylko po wyczerpaniu pętli
 };
 
 //---------------------------------------------------------------------------
@@ -1446,7 +1446,7 @@ TDynamicObject * TDynamicObject::ABuScanNearestObject(glm::vec3 pos, TTrack *Tra
     TDynamicObject *FoundedObj;
     FoundedObj =
 	    ABuFindNearestObject(pos, Track, this, CouplNr); // zwraca numer sprzęgu znalezionego pojazdu
-    if (FoundedObj == NULL)
+    if (FoundedObj == nullptr)
     {
         double ActDist; // Przeskanowana odleglosc.
         double CurrDist = 0; // Aktualna dlugosc toru.
@@ -1478,11 +1478,11 @@ TDynamicObject * TDynamicObject::ABuScanNearestObject(glm::vec3 pos, TTrack *Tra
                     ScanDir = -ScanDir;
                 }
             }
-            if (Track != NULL)
+            if (Track != nullptr)
             { // jesli jest kolejny odcinek toru
                 CurrDist = Track->Length();
 				FoundedObj = ABuFindNearestObject(pos, Track, this, CouplNr);
-                if (FoundedObj != NULL)
+                if (FoundedObj != nullptr)
                     ActDist = ScanDist;
             }
             else // Jesli nie ma, to wychodzimy.
@@ -1505,7 +1505,7 @@ void TDynamicObject::ABuBogies()
 { // Obracanie wozkow na zakretach. Na razie
     // uwzględnia tylko zakręty,
     // bez zadnych gorek i innych przeszkod.
-    if ((smBogie[0] != NULL) && (smBogie[1] != NULL))
+    if ((smBogie[0] != nullptr) && (smBogie[1] != nullptr))
     {
         // modelRot.z=ABuAcos(Axle0.pPosition-Axle1.pPosition); //kąt obrotu pojazdu
         // [rad]
@@ -1557,7 +1557,7 @@ TDynamicObject::ABuFindObject( int &Foundcoupler, double &Distance, TTrack const
     if( true == Track->Dynamics.empty() ) {
         // sens szukania na tym torze jest tylko, gdy są na nim pojazdy
         Distance += Track->Length(); // doliczenie długości odcinka do przeskanowanej odległości
-        return nullptr; // nie ma pojazdów na torze, to jest NULL
+        return nullptr; // nie ma pojazdów na torze, to jest nullptr
     }
 
     double distance = Track->Length(); // najmniejsza znaleziona odleglość (zaczynamy od długości toru)
@@ -1661,13 +1661,13 @@ int TDynamicObject::Dettach(int dir)
         TDynamicObject *d = this;
         while (d)
         {
-            d->ctOwner = NULL; // usuwanie właściciela
+            d->ctOwner = nullptr; // usuwanie właściciela
             d = d->Prev();
         }
         d = Next();
         while (d)
         {
-            d->ctOwner = NULL; // usuwanie właściciela
+            d->ctOwner = nullptr; // usuwanie właściciela
             d = d->Next(); // i w drugą stronę
         }
     }
@@ -1872,16 +1872,16 @@ TDynamicObject::TDynamicObject() {
     vFront = vWorldFront;
     vLeft = vWorldLeft;
     iNumAxles = 0;
-    MoverParameters = NULL;
-    Mechanik = NULL;
+    MoverParameters = nullptr;
+    Mechanik = nullptr;
     MechInside = false;
     // McZapkie-270202
     Controller = AIdriver;
     bDisplayCab = false; // 030303
-//    NextConnected = PrevConnected = NULL;
+//    NextConnected = PrevConnected = nullptr;
 //    NextConnectedNo = PrevConnectedNo = 2; // ABu: Numery sprzegow. 2=nie podłączony
     bEnabled = true;
-    MyTrack = NULL;
+    MyTrack = nullptr;
     // McZapkie-260202
     dWheelAngle[0] = 0.0;
     dWheelAngle[1] = 0.0;
@@ -1889,19 +1889,19 @@ TDynamicObject::TDynamicObject() {
     // Winger 160204 - pantografy
     // PantVolume = 3.5;
     NoVoltTime = 0;
-    mdModel = NULL;
-    mdKabina = NULL;
-    // smWiazary[0]=smWiazary[1]=NULL;
-    smWahacze[0] = smWahacze[1] = smWahacze[2] = smWahacze[3] = NULL;
+    mdModel = nullptr;
+    mdKabina = nullptr;
+    // smWiazary[0]=smWiazary[1]=nullptr;
+    smWahacze[0] = smWahacze[1] = smWahacze[2] = smWahacze[3] = nullptr;
     fWahaczeAmp = 0;
-    smBrakeMode = NULL;
-    smLoadMode = NULL;
-    mdLoad = NULL;
-    mdLowPolyInt = NULL;
-    //smMechanik0 = smMechanik1 = NULL;
-    smBuforLewy[0] = smBuforLewy[1] = NULL;
-    smBuforPrawy[0] = smBuforPrawy[1] = NULL;
-    smBogie[0] = smBogie[1] = NULL;
+    smBrakeMode = nullptr;
+    smLoadMode = nullptr;
+    mdLoad = nullptr;
+    mdLowPolyInt = nullptr;
+    //smMechanik0 = smMechanik1 = nullptr;
+    smBuforLewy[0] = smBuforLewy[1] = nullptr;
+    smBuforPrawy[0] = smBuforPrawy[1] = nullptr;
+    smBogie[0] = smBogie[1] = nullptr;
 	bogieRot[0] = bogieRot[1] = glm::dvec3(0, 0, 0);
 	modelRot = glm::dvec3(0, 0, 0);
     cp1 = cp2 = sp1 = sp2 = 0;
@@ -1915,16 +1915,16 @@ TDynamicObject::TDynamicObject() {
 	// ustawienie liczby modeli animowanych podczas konstruowania obiektu a nie na 0
 	// prowadzi prosto do wysypów jeśli źle zdefiniowane mmd
     iAnimations = 0; // na razie nie ma żadnego
-    pAnimated = NULL;
+    pAnimated = nullptr;
     fShade = 0.0; // standardowe oświetlenie na starcie
     iHornWarning = 1; // numer syreny do użycia po otrzymaniu sygnału do jazdy
     asDestination = "none"; // stojący nigdzie nie jedzie
-    pValveGear = NULL; // Ra: tymczasowo
+    pValveGear = nullptr; // Ra: tymczasowo
     iCabs = 0; // maski bitowe modeli kabin
-    smBrakeSet = NULL; // nastawa hamulca (wajcha)
-    smLoadSet = NULL; // nastawa ładunku (wajcha)
-    smWiper = NULL; // wycieraczka (poniekąd też wajcha)
-    ctOwner = NULL; // na początek niczyj
+    smBrakeSet = nullptr; // nastawa hamulca (wajcha)
+    smLoadSet = nullptr; // nastawa ładunku (wajcha)
+    smWiper = nullptr; // wycieraczka (poniekąd też wajcha)
+    ctOwner = nullptr; // na początek niczyj
     iOverheadMask = 0; // maska przydzielana przez AI pojazdom posiadającym
     // pantograf, aby wymuszały
     // jazdę bezprądową
@@ -3136,7 +3136,7 @@ bool TDynamicObject::Update(double dt, double dt1)
         !MechInside) // to drugie, bo będąc w maszynowym blokuje się fizyka
         return true; // McZapkie: wylaczanie fizyki gdy nie potrzeba
     if (!MyTrack)
-        return false; // pojazdy postawione na torach portalowych mają MyTrack==NULL
+        return false; // pojazdy postawione na torach portalowych mają MyTrack==nullptr
     if (!bEnabled)
         return false; // a normalnie powinny mieć bEnabled==false
 
@@ -5246,8 +5246,8 @@ void TDynamicObject::LoadMMediaFile( std::string const &TypeName, std::string co
     std::string asFileName = asBaseDir + TypeName + ".mmd";
     std::string asAnimName;
     bool Stop_InternalData = false;
-    pants = NULL; // wskaźnik pierwszego obiektu animującego dla pantografów
-	wipers = NULL; // wskaznik pierwszego obiektu animujacego dla wycieraczek
+    pants = nullptr; // wskaźnik pierwszego obiektu animującego dla pantografów
+	wipers = nullptr; // wskaznik pierwszego obiektu animujacego dla wycieraczek
     {
         // preliminary check whether the file exists
         cParser parser( TypeName + ".mmd", cParser::buffer_FILE, asBaseDir );
@@ -5499,15 +5499,15 @@ void TDynamicObject::LoadMMediaFile( std::string const &TypeName, std::string co
                         { // Winger 160204: wyszukiwanie max 2 patykow o nazwie str*
                             asAnimName = token + std::to_string(i + 1);
                             sm = GetSubmodelFromName( mdModel, asAnimName );
-                            pants[i].smElement[0] = sm; // jak NULL, to nie będzie animowany
+                            pants[i].smElement[0] = sm; // jak nullptr, to nie będzie animowany
                             if (sm)
-                            { // w EP09 wywalało się tu z powodu NULL
+                            { // w EP09 wywalało się tu z powodu nullptr
                                 sm->WillBeAnimated();
                                 sm->ParentMatrix(&m); // pobranie macierzy transformacji
                                 // m(3)[1]=m[3][1]+0.054; //w górę o wysokość ślizgu (na razie tak)
                                 pants[i].fParamPants->vPos.z = m[3][0]; // przesunięcie w bok (asymetria)
                                 pants[i].fParamPants->vPos.y = m[3][1]; // przesunięcie w górę odczytane z modelu
-                                if ((sm = pants[i].smElement[0]->ChildGet()) != NULL)
+                                if ((sm = pants[i].smElement[0]->ChildGet()) != nullptr)
                                 { // jeśli ma potomny, można policzyć długość (odległość potomnego od osi obrotu)
                                     m = float4x4(*sm->GetMatrix()); // wystarczyłby wskaźnik, nie trzeba kopiować
                                     // może trzeba: pobrać macierz dolnego ramienia, wyzerować przesunięcie, przemnożyć przez macierz górnego
@@ -5521,7 +5521,7 @@ void TDynamicObject::LoadMMediaFile( std::string const &TypeName, std::string co
                                     // //normalnie ok. 0.05
                                     // pants[i].fParamPants->fAngleL0=pants[i].fParamPants->fAngleL;
                                     pants[i].fParamPants->fAngleL = pants[i].fParamPants->fAngleL0; // początkowy kąt dolnego ramienia
-                                    if ((sm = sm->ChildGet()) != NULL)
+                                    if ((sm = sm->ChildGet()) != nullptr)
                                     { // jeśli dalej jest ślizg, można policzyć długość górnego ramienia
                                         m = float4x4(*sm->GetMatrix()); // wystarczyłby wskaźnik,
                                         // nie trzeba kopiować trzeba by uwzględnić macierz dolnego ramienia, żeby uzyskać kąt do poziomu...
@@ -5580,8 +5580,8 @@ void TDynamicObject::LoadMMediaFile( std::string const &TypeName, std::string co
                             // Winger 160204: wyszukiwanie max 2 patykow o nazwie str*
 							asAnimName = token + std::to_string( i + 1 );
                             sm = GetSubmodelFromName( mdModel, asAnimName );
-							pants[ i ].smElement[ 1 ] = sm; // jak NULL, to nie będzie animowany
-							if( sm ) { // w EP09 wywalało się tu z powodu NULL
+							pants[ i ].smElement[ 1 ] = sm; // jak nullptr, to nie będzie animowany
+							if( sm ) { // w EP09 wywalało się tu z powodu nullptr
                                 sm->WillBeAnimated();
 								if( pants[ i ].fParamPants->vPos.y == 0.0 ) {
                                     // jeśli pierwsze ramię nie ustawiło tej wartości, próbować drugim

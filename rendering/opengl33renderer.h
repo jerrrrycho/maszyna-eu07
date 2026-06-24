@@ -54,12 +54,12 @@ class opengl33_renderer : public gfx_renderer {
         Framerate() override { return m_framerate; }
     // geometry methods
     // NOTE: hands-on geometry management is exposed as a temporary measure; ultimately all visualization data should be generated/handled automatically by the renderer itself
-    // creates a new geometry bank. returns: handle to the bank or NULL
+    // creates a new geometry bank. returns: handle to the bank or nullptr
     gfx::geometrybank_handle
         Create_Bank() override;
-    // creates a new indexed geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or NULL
+    // creates a new indexed geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or nullptr
 	gfx::geometry_handle Insert(gfx::index_array &Indices, gfx::vertex_array &Vertices, gfx::userdata_array &Userdata, gfx::geometrybank_handle const &Geometry, int const Type) override;
-    // creates a new geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or NULL
+    // creates a new geometry chunk of specified type from supplied data, in specified bank. returns: handle to the chunk or nullptr
 	gfx::geometry_handle Insert(gfx::vertex_array &Vertices, gfx::userdata_array &Userdata, gfx::geometrybank_handle const &Geometry, int const Type) override;
     // replaces data of specified chunk with the supplied vertex data, starting from specified offset
 	bool Replace(gfx::vertex_array &Vertices, gfx::userdata_array &Userdata, gfx::geometry_handle const &Geometry, int const Type, const std::size_t Offset = 0) override;
